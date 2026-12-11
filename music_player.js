@@ -899,6 +899,137 @@ class RobloxMusicPlayer {
                     { f: 440.00, d: 0.40, t: 'triangle' }, // A4
                     { f: 392.00, d: 0.75, t: 'sine' }      // G4
                 ]
+            },
+            {
+                title: "Tumi Robe Nirobe",
+                artist: "Rabindranath Tagore (Serene Nocturne)",
+                tempo: 130,
+                notes: [
+                    { f: 329.63, d: 0.45, t: 'sine' },
+                    { f: 392.00, d: 0.40, t: 'triangle' },
+                    { f: 440.00, d: 0.55, t: 'sine' },
+                    { f: 392.00, d: 0.40, t: 'sine' },
+                    { f: 349.23, d: 0.45, t: 'triangle' },
+                    { f: 329.63, d: 0.70, t: 'sine' }
+                ]
+            },
+            {
+                title: "Corridors of Time",
+                artist: "Yasunori Mitsuda (Chrono Trigger SNES)",
+                tempo: 140,
+                notes: [
+                    { f: 523.25, d: 0.25, t: 'triangle' },
+                    { f: 659.25, d: 0.25, t: 'triangle' },
+                    { f: 783.99, d: 0.25, t: 'sine' },
+                    { f: 880.00, d: 0.45, t: 'sine' },
+                    { f: 783.99, d: 0.25, t: 'triangle' },
+                    { f: 659.25, d: 0.35, t: 'triangle' },
+                    { f: 587.33, d: 0.55, t: 'sine' }
+                ]
+            },
+            {
+                title: "Alo Amar Alo",
+                artist: "Rabindranath Tagore (Radiant Anthem)",
+                tempo: 155,
+                notes: [
+                    { f: 261.63, d: 0.30, t: 'sine' },
+                    { f: 329.63, d: 0.30, t: 'sine' },
+                    { f: 392.00, d: 0.40, t: 'triangle' },
+                    { f: 523.25, d: 0.50, t: 'sine' },
+                    { f: 440.00, d: 0.35, t: 'triangle' },
+                    { f: 392.00, d: 0.65, t: 'sine' }
+                ]
+            },
+            {
+                title: "Guile's Theme (Street Fighter II)",
+                artist: "Yoko Shimomura (Arcade 16-Bit)",
+                tempo: 175,
+                notes: [
+                    { f: 587.33, d: 0.18, t: 'square' },
+                    { f: 587.33, d: 0.18, t: 'square' },
+                    { f: 523.25, d: 0.18, t: 'square' },
+                    { f: 587.33, d: 0.28, t: 'sawtooth' },
+                    { f: 659.25, d: 0.25, t: 'square' },
+                    { f: 523.25, d: 0.40, t: 'square' }
+                ]
+            },
+            {
+                title: "Bodhu Kon Alo Laglo Chokhe",
+                artist: "Rabindranath Tagore (Dawn Lyric)",
+                tempo: 145,
+                notes: [
+                    { f: 349.23, d: 0.35, t: 'sine' },
+                    { f: 392.00, d: 0.35, t: 'triangle' },
+                    { f: 440.00, d: 0.45, t: 'sine' },
+                    { f: 493.88, d: 0.35, t: 'sine' },
+                    { f: 523.25, d: 0.60, t: 'sine' },
+                    { f: 392.00, d: 0.55, t: 'triangle' }
+                ]
+            },
+            {
+                title: "Kirby - Green Greens",
+                artist: "Jun Ishikawa (Game Boy Chiptune)",
+                tempo: 165,
+                notes: [
+                    { f: 523.25, d: 0.18, t: 'square' },
+                    { f: 659.25, d: 0.18, t: 'square' },
+                    { f: 783.99, d: 0.22, t: 'square' },
+                    { f: 1046.50, d: 0.35, t: 'square' },
+                    { f: 880.00, d: 0.20, t: 'square' },
+                    { f: 783.99, d: 0.45, t: 'triangle' }
+                ]
+            },
+            {
+                title: "Amar Hiyar Majhe",
+                artist: "Rabindranath Tagore (Heartfelt Raga)",
+                tempo: 135,
+                notes: [
+                    { f: 293.66, d: 0.40, t: 'sine' },
+                    { f: 349.23, d: 0.40, t: 'triangle' },
+                    { f: 440.00, d: 0.50, t: 'sine' },
+                    { f: 392.00, d: 0.40, t: 'sine' },
+                    { f: 349.23, d: 0.45, t: 'triangle' },
+                    { f: 293.66, d: 0.70, t: 'sine' }
+                ]
+            },
+            {
+                title: "Metroid - Brinstar Theme",
+                artist: "Hirokazu Tanaka (NES Sci-Fi Chiptune)",
+                tempo: 150,
+                notes: [
+                    { f: 440.00, d: 0.22, t: 'square' },
+                    { f: 523.25, d: 0.22, t: 'square' },
+                    { f: 659.25, d: 0.28, t: 'sawtooth' },
+                    { f: 587.33, d: 0.22, t: 'square' },
+                    { f: 493.88, d: 0.28, t: 'square' },
+                    { f: 440.00, d: 0.48, t: 'triangle' }
+                ]
+            },
+            {
+                title: "Noyono Tomare Pay Na Dekhite",
+                artist: "Rabindranath Tagore (Devotional Classic)",
+                tempo: 140,
+                notes: [
+                    { f: 392.00, d: 0.35, t: 'sine' },
+                    { f: 440.00, d: 0.35, t: 'sine' },
+                    { f: 523.25, d: 0.50, t: 'triangle' },
+                    { f: 493.88, d: 0.35, t: 'sine' },
+                    { f: 440.00, d: 0.40, t: 'triangle' },
+                    { f: 392.00, d: 0.65, t: 'sine' }
+                ]
+            },
+            {
+                title: "Castlevania II - Bloody Tears",
+                artist: "Kenichi Matsubara (8-Bit Gothic Anthem)",
+                tempo: 170,
+                notes: [
+                    { f: 587.33, d: 0.20, t: 'square' },
+                    { f: 698.46, d: 0.20, t: 'square' },
+                    { f: 880.00, d: 0.25, t: 'square' },
+                    { f: 783.99, d: 0.20, t: 'sawtooth' },
+                    { f: 698.46, d: 0.25, t: 'square' },
+                    { f: 659.25, d: 0.50, t: 'square' }
+                ]
             }
         ];
     }
