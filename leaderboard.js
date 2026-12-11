@@ -202,7 +202,7 @@ class RobloxLeaderboardStats {
             { label: '🪙 Active Coins', val: `${currentCoins} Studs`, color: '#FFD700' },
             { label: '💀 Session OOFs', val: `${currentDeaths} Deaths`, color: '#FF5555' },
             { label: '⏱️ Total Playtime', val: this.formatDuration(this.stats.totalPlaySeconds), color: '#E040FB' },
-            { label: '🚩 Highest Stage', val: `Stage ${this.stats.highestStage} / 15`, color: '#FF9F43' }
+            { label: '🚩 Highest Stage', val: `Stage ${this.stats.highestStage} / 17`, color: '#FF9F43' }
         ];
 
         grid.innerHTML = statCards.map(s => `

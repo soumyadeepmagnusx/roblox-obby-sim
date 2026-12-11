@@ -474,12 +474,14 @@ class RobloxGame {
             12: 'Stage 12: Dragon Fire Spire',
             13: 'Stage 13: Quantum Cyber Matrix',
             14: 'Stage 14: Chrono Clockwork Towers',
-            15: 'Stage 15: Hyperborean Crystal Glaciers'
+            15: 'Stage 15: Hyperborean Crystal Glaciers',
+            16: 'Stage 16: Obsidian Shadow Labyrinth',
+            17: 'Stage 17: Astral Zenith Citadel'
         };
 
         list.innerHTML = '';
         let lastSplit = 0;
-        for (let i = 1; i <= 15; i++) {
+        for (let i = 1; i <= 17; i++) {
             const splitTime = storedSplits[i];
             const segment = (splitTime !== undefined) ? (splitTime - lastSplit) : null;
             if (splitTime !== undefined) lastSplit = splitTime;
