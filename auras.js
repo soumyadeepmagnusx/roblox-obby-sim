@@ -14,14 +14,16 @@ class RobloxAvatarAuras {
         this.sound = sound;
         this.ui = ui;
 
-        this.auraTypes = ['none', 'halo', 'lightning', 'void', 'frost', 'fire'];
+        this.auraTypes = ['none', 'halo', 'lightning', 'void', 'frost', 'fire', 'prism', 'astral'];
         this.auraLabels = {
             none: 'None (Clean)',
             halo: '🌟 Golden Angelic Halo',
             lightning: '⚡ Hyper Lightning Orbiters',
             void: '🌌 Cosmic Void Vortex',
             frost: '❄️ Glacial Frost Shards',
-            fire: '🔥 Inferno Flame Rings'
+            fire: '🔥 Inferno Flame Rings',
+            prism: '🌈 Prism Spectrum Rings',
+            astral: '👑 Astral Sovereign Crown'
         };
 
         const saved = (typeof localStorage !== 'undefined') ? localStorage.getItem('roblox_equipped_aura') : null;
@@ -172,6 +174,39 @@ class RobloxAvatarAuras {
             r2.position.y = 1.8;
             this.auraGroup.add(r1, r2);
             this.orbiters.push({ mesh: r1, type: 'spin_cw' }, { mesh: r2, type: 'spin_ccw' });
+
+        } else if (type === 'prism') {
+            // Triple Rainbow Spectrum Tilted Orbital Rings
+            const colors = [0x00F0FF, 0xFF00AA, 0xFFD700];
+            colors.forEach((col, idx) => {
+                const geom = new THREE.TorusGeometry(1.75 + idx * 0.25, 0.06, 8, 32);
+                const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.78 });
+                const ring = new THREE.Mesh(geom, mat);
+                ring.position.y = 1.9;
+                ring.rotation.x = Math.PI / 3 + idx * 0.45;
+                ring.rotation.y = idx * 0.6;
+                this.auraGroup.add(ring);
+                this.orbiters.push({ mesh: ring, type: idx % 2 === 0 ? 'spin_cw' : 'spin_ccw' });
+            });
+
+        } else if (type === 'astral') {
+            // Grandmaster Golden Halo + 6 Starlight Diamonds
+            const halo = new THREE.Mesh(
+                new THREE.TorusGeometry(0.95, 0.09, 10, 32),
+                new THREE.MeshBasicMaterial({ color: 0xFFD700, transparent: true, opacity: 0.9 })
+            );
+            halo.rotation.x = Math.PI / 2;
+            halo.position.y = 4.35;
+            this.auraGroup.add(halo);
+            this.orbiters.push({ mesh: halo, type: 'halo' });
+
+            const gemGeom = new THREE.OctahedronGeometry(0.2, 0);
+            const gemMat = new THREE.MeshBasicMaterial({ color: 0x00F0FF, transparent: true, opacity: 0.9 });
+            for (let i = 0; i < 6; i++) {
+                const gem = new THREE.Mesh(gemGeom, gemMat);
+                this.auraGroup.add(gem);
+                this.orbiters.push({ mesh: gem, type: 'orb', offsetAngle: (i / 6) * Math.PI * 2, radius: 2.4, height: 2.1 });
+            }
         }
     }
 
