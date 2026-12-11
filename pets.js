@@ -63,6 +63,24 @@ class RobloxPetManager {
                 jumpMulti: 1.3,
                 speedMulti: 1.3,
                 desc: '2x Gold, +30% Speed & Jump!'
+            },
+            'frost_wolf': {
+                name: 'Cryo Frost Wolf',
+                rarity: 'Epic',
+                color: 0x00F0FF,
+                coinMulti: 1.65,
+                jumpMulti: 1.15,
+                speedMulti: 1.2,
+                desc: '+65% Gold, +20% Speed & Frost Glide'
+            },
+            'phoenix': {
+                name: 'Blaze Phoenix',
+                rarity: 'Mythic',
+                color: 0xFF4500,
+                coinMulti: 2.5,
+                jumpMulti: 1.35,
+                speedMulti: 1.35,
+                desc: '2.5x Gold, +35% Speed & Jump!'
             }
         };
 
@@ -270,6 +288,41 @@ class RobloxPetManager {
             rightWing.rotation.z = -0.4;
             group.add(leftWing);
             group.add(rightWing);
+        } else if (type === 'frost_wolf') {
+            // Icy Cryo Wolf Body
+            const body = new THREE.Mesh(
+                new THREE.BoxGeometry(0.95, 0.85, 1.3),
+                new THREE.MeshStandardMaterial({ color: 0x70E0FF, emissive: 0x0066AA, emissiveIntensity: 0.4 })
+            );
+            group.add(body);
+            const earGeom = new THREE.ConeGeometry(0.22, 0.45, 4);
+            const earMat = new THREE.MeshStandardMaterial({ color: 0xE0FFFF });
+            const lEar = new THREE.Mesh(earGeom, earMat);
+            lEar.position.set(-0.32, 0.62, -0.3);
+            const rEar = lEar.clone();
+            rEar.position.x = 0.32;
+            const snout = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.45), earMat);
+            snout.position.set(0, -0.1, -0.78);
+            const crystalTail = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), earMat);
+            crystalTail.position.set(0, 0.25, 0.75);
+            group.add(lEar, rEar, snout, crystalTail);
+        } else if (type === 'phoenix') {
+            // Mythic Blaze Phoenix with animated fire wings
+            const coreMat = new THREE.MeshStandardMaterial({ color: 0xFF5500, emissive: 0xCC2200, emissiveIntensity: 0.7 });
+            const crestMat = new THREE.MeshStandardMaterial({ color: 0xFFD700, emissive: 0xFF9900, emissiveIntensity: 0.8 });
+            const body = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 0), coreMat);
+            group.add(body);
+            const crest = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.55, 4), crestMat);
+            crest.position.set(0, 0.65, -0.15);
+            group.add(crest);
+            const wingGeom = new THREE.BoxGeometry(1.15, 0.08, 0.6);
+            const lWing = new THREE.Mesh(wingGeom, crestMat);
+            lWing.position.set(-0.95, 0.2, 0.1);
+            const rWing = lWing.clone();
+            rWing.position.x = 0.95;
+            group.add(lWing, rWing);
+            group.userData.leftWing = lWing;
+            group.userData.rightWing = rWing;
         }
 
         return group;
@@ -331,17 +384,19 @@ class RobloxPetManager {
         collectibles.addCoins(-50);
 
         // Roll Pet Rarity:
-        // Doge: 50%, Kitty: 30%, Dragon: 15%, Dominus: 5%
+        // Phoenix: 4%, Dominus: 8%, Frost Wolf: 13%, Dragon: 15%, Kitty: 30%, Doge: 30%
         const rand = Math.random() * 100;
         let petId = 'doge';
-        if (rand < 5) petId = 'dominus';
-        else if (rand < 20) petId = 'dragon';
-        else if (rand < 50) petId = 'kitty';
+        if (rand < 4) petId = 'phoenix';
+        else if (rand < 12) petId = 'dominus';
+        else if (rand < 25) petId = 'frost_wolf';
+        else if (rand < 40) petId = 'dragon';
+        else if (rand < 70) petId = 'kitty';
 
         const info = this.PETS[petId];
 
         // Egg Hatch Animation
-        this.sound.playPowerup();
+        if (this.sound && this.sound.playBoost) this.sound.playBoost();
         this.particleEngine.spawnConfetti(this.pedestalGroup.position);
 
         if (!this.unlockedPets.includes(petId)) {
