@@ -59,9 +59,33 @@ class RobloxQuestManager {
                 target: 1,
                 getProgress: () => {
                     const acc = localStorage.getItem('roblox_equipped_accessories');
-                    const trail = localStorage.getItem('roblox_equipped_trail');
-                    return (acc || trail) ? 1 : 0;
+                    const trail = localStorage.getItem('roblox_active_trail') || localStorage.getItem('roblox_equipped_trail');
+                    return (acc || (trail && trail !== 'none')) ? 1 : 0;
                 }
+            },
+            {
+                id: 'chrono_climber',
+                title: '🕰️ Chrono Tower Climber',
+                desc: 'Ascend to Stage 14: Chrono Clockwork Towers.',
+                reward: 40,
+                target: 14,
+                getProgress: () => Math.min(14, this.player ? (this.player.maxStageReached || this.player.currentStage || 1) : 1)
+            },
+            {
+                id: 'glacier_glider',
+                title: '❄️ Glacier Ice Skater',
+                desc: 'Reach Stage 15: Hyperborean Crystal Glaciers.',
+                reward: 50,
+                target: 15,
+                getProgress: () => Math.min(15, this.player ? (this.player.maxStageReached || this.player.currentStage || 1) : 1)
+            },
+            {
+                id: 'astral_champion',
+                title: '👑 Astral Zenith Conqueror',
+                desc: 'Conquer Stage 17: Astral Zenith Citadel.',
+                reward: 100,
+                target: 17,
+                getProgress: () => Math.min(17, this.player ? (this.player.maxStageReached || this.player.currentStage || 1) : 1)
             }
         ];
 
@@ -187,7 +211,9 @@ class RobloxQuestManager {
         this.claimedIds.push(id);
         localStorage.setItem('roblox_claimed_quests', JSON.stringify(this.claimedIds));
 
-        if (this.player) {
+        if (typeof window !== 'undefined' && window.game && window.game.collectibles) {
+            window.game.collectibles.addCoins(q.reward);
+        } else if (this.player) {
             this.player.coins = (this.player.coins || 0) + q.reward;
             const coinEl = document.getElementById('hud-coins');
             const statEl = document.getElementById('stat-coins');
