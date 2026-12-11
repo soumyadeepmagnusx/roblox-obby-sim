@@ -251,6 +251,58 @@ class SoundEngine {
         osc.stop(now + 0.25);
     }
 
+    // Victory Fanfare (aliased by playWin for achievement/quest callers)
+    playWin() {
+        this.playVictory();
+    }
+
+    // Crisp UI interaction click tick
+    playClick() {
+        if (!this.enabled) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(1280, now + 0.04);
+
+        gain.gain.setValueAtTime(0.14 * this.masterVolume, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+    }
+
+    // Classic Roblox Linked Sword swipe & clash
+    playSwordSlash() {
+        if (!this.enabled) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.14);
+
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(300, now);
+
+        gain.gain.setValueAtTime(0.24 * this.masterVolume, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+    }
+
     // Victory Fanfare
     playVictory() {
         if (!this.enabled) return;
@@ -532,4 +584,9 @@ class SoundEngine {
     }
 }
 
-window.soundEngine = new SoundEngine();
+if (typeof window !== 'undefined') {
+    window.soundEngine = new SoundEngine();
+}
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = SoundEngine;
+}
