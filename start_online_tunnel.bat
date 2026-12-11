@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0"
 title Roblox Obby Simulator - Cloudflare High-Speed Online Host
 cls
 echo ==============================================================
@@ -7,13 +8,13 @@ echo ==============================================================
 echo.
 echo [1/2] Checking local game server on port 8080...
 
-:: Check if server is already running
-netstat -ano | findstr :8080 >nul 2>&1
+:: Check if server is already listening on port 8080
+netstat -ano | findstr /R ":8080 .*LISTENING" >nul 2>&1
 if %errorlevel% equ 0 (
     echo [OK] Multiplayer server is already running!
 ) else (
     echo [*] Launching Node.js game server...
-    start "Roblox Multiplayer Server" cmd /k "node server.js"
+    start "Roblox Multiplayer Server" /D "%~dp0" cmd /k "node server.js"
     timeout /t 2 /nobreak >nul
 )
 

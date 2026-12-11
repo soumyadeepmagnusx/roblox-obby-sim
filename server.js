@@ -27,7 +27,14 @@ const clients = new Map();
 
 // HTTP Static File Server
 const server = http.createServer((req, res) => {
-    let reqUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    let reqUrl;
+    try {
+        reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'text/plain' });
+        res.end('Bad Request');
+        return;
+    }
     let reqPath = reqUrl.pathname;
     if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
 
@@ -385,10 +392,17 @@ function parseWsFrame(buffer) {
 }
 
 if (require.main === module) {
+    server.on('error', (err) => {
+        if (err.code === 'EADDRINUSE') {
+            console.error(`❌ Port ${PORT} is already in use. Stop the other server process or use a different PORT.`);
+            process.exit(1);
+        }
+        console.error('❌ Server error:', err.message);
+    });
     server.listen(PORT, () => {
         console.log(`======================================================`);
         console.log(`🎮 ROBLOX OBBY SIMULATOR PRO MULTIPLAYER SERVER`);
-        console.log(`📡 Local Port: ${PORT}`);
+        console.log(`📡 Local Port: ${PORT} (http://localhost:${PORT})`);
         console.log(`🌐 Rooms, PvP Combat, WebRTC Signaling & Building Active!`);
         console.log(`======================================================`);
     });
