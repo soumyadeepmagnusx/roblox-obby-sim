@@ -48,13 +48,32 @@ class RobloxPotionShop {
                 duration: 40,
                 color: '#FF3D00',
                 icon: '🛡️'
+            },
+            {
+                id: 'feather_jump',
+                name: '🪶 Sky Feather Jump',
+                desc: 'Increases vertical jump power by +25% for sweeping high climbs.',
+                cost: 7,
+                duration: 35,
+                color: '#64FFDA',
+                icon: '🪶'
+            },
+            {
+                id: 'stamina_surge',
+                name: '🔋 Infinite Stamina Surge',
+                desc: 'Grants zero sprint fatigue and +20% agility across stages.',
+                cost: 9,
+                duration: 30,
+                color: '#00FF88',
+                icon: '🔋'
             }
         ];
 
         this.activeBuffs = {};
         this.originalStats = {
             gravity: this.player ? this.player.gravity : 36.0,
-            speed: this.player ? this.player.speed : 13.5
+            speed: this.player ? this.player.speed : 13.5,
+            jumpMultiplier: this.player ? (this.player.jumpMultiplier || 1.0) : 1.0
         };
 
         this.initDOM();
@@ -225,6 +244,12 @@ class RobloxPotionShop {
             this.player.speed = this.originalStats.speed * 1.8;
         } else if (potion.id === 'lava_shield') {
             this.player.invulnerableTimer = Math.max(this.player.invulnerableTimer || 0, potion.duration);
+        } else if (potion.id === 'feather_jump') {
+            this.player.jumpMultiplier = 1.25;
+        } else if (potion.id === 'stamina_surge') {
+            this.player.infiniteStamina = true;
+            this.player.stamina = this.player.maxStamina || 100;
+            this.player.speed = Math.max(this.player.speed, this.originalStats.speed * 1.2);
         }
 
         if (this.particles && this.particles.spawnCoinSparkles) {
@@ -275,8 +300,15 @@ class RobloxPotionShop {
 
         if (id === 'moon_gravity') {
             this.player.gravity = this.originalStats.gravity;
-        } else if (id === 'hyper_speed') {
-            this.player.speed = this.originalStats.speed;
+        } else if (id === 'hyper_speed' || id === 'stamina_surge') {
+            this.player.speed = this.activeBuffs['hyper_speed']
+                ? this.originalStats.speed * 1.8
+                : (this.activeBuffs['stamina_surge'] ? this.originalStats.speed * 1.2 : this.originalStats.speed);
+            if (id === 'stamina_surge') {
+                this.player.infiniteStamina = false;
+            }
+        } else if (id === 'feather_jump') {
+            this.player.jumpMultiplier = this.originalStats.jumpMultiplier || 1.0;
         }
 
         if (this.ui) {
