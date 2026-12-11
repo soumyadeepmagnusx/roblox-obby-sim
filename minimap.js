@@ -152,7 +152,8 @@ class RobloxMiniMap {
         // Draw Checkpoints
         if (this.world && this.world.checkpoints) {
             this.world.checkpoints.forEach((cp, idx) => {
-                const pos = cp.position || cp;
+                const pos = cp.pos || cp.position || cp;
+                if (!pos || pos.x === undefined) return;
                 const dx = (pos.x - playerPos.x) * scale;
                 const dy = (pos.z - playerPos.z) * scale;
 
@@ -160,13 +161,13 @@ class RobloxMiniMap {
                 const screenY = cy + dy;
 
                 if (screenX >= 4 && screenX <= w - 4 && screenY >= 4 && screenY <= h - 4) {
-                    ctx.fillStyle = idx === 6 ? '#FFD700' : '#00D2FF';
+                    const isMilestone = cp.stage === 6 || cp.stage === 17 || idx === 6;
+                    ctx.fillStyle = isMilestone ? '#FFD700' : (cp.activated ? '#00FF88' : '#00D2FF');
                     ctx.beginPath();
-                    ctx.arc(screenX, screenY, idx === 6 ? 5 : 3.5, 0, Math.PI * 2);
+                    ctx.arc(screenX, screenY, isMilestone ? 5 : 3.5, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Gold ring for final trophy
-                    if (idx === 6) {
+                    if (isMilestone) {
                         ctx.strokeStyle = '#FFFFFF';
                         ctx.lineWidth = 1.5;
                         ctx.stroke();
@@ -178,21 +179,24 @@ class RobloxMiniMap {
         // Draw Lava / Hazards
         if (this.world && this.world.hazardBlocks) {
             ctx.fillStyle = '#FF3344';
-            for (let i = 0; i < this.world.hazardBlocks.length; i += 2) {
+            for (let i = 0; i < this.world.hazardBlocks.length; i++) {
                 const hb = this.world.hazardBlocks[i];
-                if (!hb || !hb.position) continue;
-                const dx = (hb.position.x - playerPos.x) * scale;
-                const dy = (hb.position.z - playerPos.z) * scale;
+                if (!hb) continue;
+                const hx = hb.position ? hb.position.x : (hb.min && hb.max ? (hb.min.x + hb.max.x) * 0.5 : null);
+                const hz = hb.position ? hb.position.z : (hb.min && hb.max ? (hb.min.z + hb.max.z) * 0.5 : null);
+                if (hx === null || hz === null) continue;
+                const dx = (hx - playerPos.x) * scale;
+                const dy = (hz - playerPos.z) * scale;
                 const screenX = cx + dx;
                 const screenY = cy + dy;
 
                 if (screenX >= 2 && screenX <= w - 2 && screenY >= 2 && screenY <= h - 2) {
-                    ctx.fillRect(screenX - 1.5, screenY - 1.5, 3, 3);
+                    ctx.fillRect(screenX - 2, screenY - 2, 4, 4);
                 }
             }
         }
 
-        // Draw Uncollected Coins
+        // Draw Uncollected World Coins & Relics
         if (this.world && this.world.coins) {
             ctx.fillStyle = '#FFEB3B';
             for (let i = 0; i < this.world.coins.length; i++) {
@@ -209,6 +213,23 @@ class RobloxMiniMap {
                     ctx.fill();
                 }
             }
+        }
+
+        // Draw AI Bots
+        if (typeof window !== 'undefined' && window.game && window.game.bots && window.game.bots.bots) {
+            ctx.fillStyle = '#FF9F43';
+            window.game.bots.bots.forEach((bot) => {
+                if (bot.dead || bot.isRagdoll || !bot.position) return;
+                const dx = (bot.position.x - playerPos.x) * scale;
+                const dy = (bot.position.z - playerPos.z) * scale;
+                const screenX = cx + dx;
+                const screenY = cy + dy;
+                if (screenX >= 3 && screenX <= w - 3 && screenY >= 3 && screenY <= h - 3) {
+                    ctx.beginPath();
+                    ctx.arc(screenX, screenY, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
         }
 
         // Draw Remote Multiplayer Players
