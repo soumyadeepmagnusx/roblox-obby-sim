@@ -29,7 +29,8 @@ class RobloxCheckpointFX {
             13: "⚡ STAGE 13: QUANTUM MATRIX",
             14: "⏳ STAGE 14: CHRONO CLOCKWORK",
             15: "❄️ STAGE 15: CRYSTAL GLACIERS",
-            16: "🔮 STAGE 16: SHADOW LABYRINTH"
+            16: "🔮 STAGE 16: SHADOW LABYRINTH",
+            17: "👑 STAGE 17: ASTRAL ZENITH"
         };
 
         this.pillars = [];

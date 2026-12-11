@@ -499,6 +499,7 @@ class RobloxWorld {
         this.createClockworkTowersStage();
         this.createCrystalGlaciersStage();
         this.createShadowLabyrinthStage();
+        this.createAstralZenithStage();
     }
 
     createZeroGravityZone() {
@@ -1407,6 +1408,89 @@ class RobloxWorld {
         this.shadowCore = shadowCore;
     }
 
+    createAstralZenithStage() {
+        // ==========================================
+        // STAGE 17: ASTRAL ZENITH CITADEL
+        // ==========================================
+        // Bridge from Stage 16 Shadow Apex (z: 1535 to 1551)
+        this.addBlock(0, 220, 1543, 6, 1.5, 16, this.mats.gold);
+
+        // Checkpoint 17
+        this.addCheckpoint(17, 0, 221.2, 1556, 6);
+
+        const astralMarble = new THREE.MeshStandardMaterial({
+            color: 0xEEF6FF,
+            metalness: 0.35,
+            roughness: 0.2
+        });
+        const celestialCyan = new THREE.MeshStandardMaterial({
+            color: 0x00F0FF,
+            emissive: 0x0099DD,
+            emissiveIntensity: 0.65,
+            roughness: 0.15
+        });
+
+        // Ascending Astral Citadels & Zero-G Ascent
+        const steps = [
+            { x: -4, y: 223, z: 1570 },
+            { x:  4, y: 226, z: 1582 },
+            { x:  0, y: 229, z: 1595 },
+            { x: -4, y: 233, z: 1608 },
+            { x:  4, y: 236, z: 1620 }
+        ];
+        steps.forEach((s, idx) => {
+            const mat = (idx % 2 === 0) ? astralMarble : celestialCyan;
+            this.addBlock(s.x, s.y, s.z, 5.5, 2, 5.5, mat);
+            this.addCoin(s.x, s.y + 2.5, s.z);
+        });
+
+        // Spinning Astral Hurdle
+        this.addSpinningHazard(0, 232, 1595, 14, -2.6, 'y');
+
+        // Grandmaster Zenith Sanctuary Platform
+        this.addBlock(0, 239, 1644, 26, 3, 26, this.mats.gold);
+        this.addBlock(0, 240.6, 1644, 14, 0.4, 14, celestialCyan);
+
+        // 4 Diamond Zenith Obelisks
+        const obeliskGeo = new THREE.ConeGeometry(1.6, 14, 4);
+        [
+            [-10, 247, 1634],
+            [10, 247, 1634],
+            [-10, 247, 1654],
+            [10, 247, 1654]
+        ].forEach(([ox, oy, oz]) => {
+            const obelisk = new THREE.Mesh(obeliskGeo, celestialCyan);
+            obelisk.position.set(ox, oy, oz);
+            this.scene.add(obelisk);
+        });
+
+        // Counter-Rotating Dual Astral Crown Rings
+        const ringGeo1 = new THREE.TorusGeometry(6.5, 0.25, 10, 48);
+        const ring1 = new THREE.Mesh(ringGeo1, this.mats.gold);
+        ring1.position.set(0, 249, 1644);
+        const ringGeo2 = new THREE.TorusGeometry(4.8, 0.2, 10, 48);
+        const ring2 = new THREE.Mesh(ringGeo2, celestialCyan);
+        ring2.position.set(0, 249, 1644);
+        ring2.rotation.x = Math.PI / 3;
+        this.scene.add(ring1, ring2);
+        this.astralRingOuter = ring1;
+        this.astralRingInner = ring2;
+
+        // Floating Ascension Diamond Gem
+        const gemGeo = new THREE.IcosahedronGeometry(3.2, 0);
+        const gemMat = new THREE.MeshStandardMaterial({
+            color: 0xFFD700,
+            emissive: 0xFF9900,
+            emissiveIntensity: 0.9,
+            metalness: 0.85,
+            roughness: 0.1
+        });
+        const gem = new THREE.Mesh(gemGeo, gemMat);
+        gem.position.set(0, 249, 1644);
+        this.scene.add(gem);
+        this.astralCrownGem = gem;
+    }
+
     createSkySlide() {
         // Spiral downward slide blocks curving from (0, 32, 345) down to (0, 0, 0)
         const segments = 40;
@@ -1759,6 +1843,20 @@ class RobloxWorld {
             this.shadowCore.rotation.y -= dt * 2.0;
             this.shadowCore.rotation.x += dt * 1.0;
             this.shadowCore.position.y = 226 + Math.sin(Date.now() * 0.0045) * 0.55;
+        }
+
+        // Astral Zenith Citadel animations in Stage 17
+        if (this.astralRingOuter) {
+            this.astralRingOuter.rotation.y += dt * 1.2;
+            this.astralRingOuter.rotation.z += dt * 0.6;
+        }
+        if (this.astralRingInner) {
+            this.astralRingInner.rotation.y -= dt * 1.8;
+            this.astralRingInner.rotation.x += dt * 0.9;
+        }
+        if (this.astralCrownGem) {
+            this.astralCrownGem.rotation.y += dt * 2.4;
+            this.astralCrownGem.position.y = 249 + Math.sin(Date.now() * 0.005) * 0.65;
         }
 
         // Checkpoint proximity checks
