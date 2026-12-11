@@ -15,7 +15,8 @@ class RobloxUI {
             backward: false,
             left: false,
             right: false,
-            jump: false
+            jump: false,
+            sprint: false
         };
 
         // Game timer
@@ -60,10 +61,18 @@ class RobloxUI {
             }
 
             const key = e.key.toLowerCase();
+            if (key === '/') {
+                e.preventDefault();
+                if (this.chatInput) this.chatInput.focus();
+                return;
+            }
             if (key === 'w' || key === 'arrowup') this.inputState.forward = true;
             if (key === 's' || key === 'arrowdown') this.inputState.backward = true;
             if (key === 'a' || key === 'arrowleft') this.inputState.left = true;
             if (key === 'd' || key === 'arrowright') this.inputState.right = true;
+            if (e.code === 'ControlLeft' || e.code === 'ControlRight') {
+                this.inputState.sprint = true;
+            }
             if (e.code === 'Space') {
                 this.inputState.jump = true;
                 e.preventDefault();
@@ -79,10 +88,6 @@ class RobloxUI {
             if (key === 'b') {
                 this.toggleStudioMode();
             }
-            if (key === 'm') {
-                const playing = this.sound.toggleBgm();
-                this.addChatMessage('System', `Music ${playing ? 'ON' : 'OFF'}`, '#3498DB');
-            }
             if (e.key === 'Escape') {
                 this.toggleMenu();
             }
@@ -94,6 +99,9 @@ class RobloxUI {
             if (key === 's' || key === 'arrowdown') this.inputState.backward = false;
             if (key === 'a' || key === 'arrowleft') this.inputState.left = false;
             if (key === 'd' || key === 'arrowright') this.inputState.right = false;
+            if (e.code === 'ControlLeft' || e.code === 'ControlRight') {
+                this.inputState.sprint = false;
+            }
             if (e.code === 'Space') this.inputState.jump = false;
         });
     }
@@ -138,6 +146,48 @@ class RobloxUI {
         if (!this.menuModal) return;
         const isShown = this.menuModal.style.display === 'flex';
         this.menuModal.style.display = isShown ? 'none' : 'flex';
+    }
+
+    isChatFocused() {
+        const active = document.activeElement;
+        return active === this.chatInput || (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA'));
+    }
+
+    showToastBanner(message, durationMs = 2800) {
+        if (typeof document === 'undefined') return;
+        let toast = document.getElementById('roblox-toast-banner');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'roblox-toast-banner';
+            toast.style.cssText = `
+                position: fixed;
+                top: 66px;
+                left: 50%;
+                transform: translate(-50%, -12px);
+                background: rgba(15, 20, 30, 0.92);
+                border: 1.5px solid #00F0FF;
+                color: #FFFFFF;
+                padding: 8px 18px;
+                border-radius: 999px;
+                font-size: 13px;
+                font-weight: 700;
+                box-shadow: 0 6px 24px rgba(0, 240, 255, 0.3);
+                backdrop-filter: blur(8px);
+                z-index: 9500;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.25s ease, transform 0.25s ease;
+            `;
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.style.opacity = '1';
+        toast.style.transform = 'translate(-50%, 0)';
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translate(-50%, -12px)';
+        }, durationMs);
     }
 
     showBanner(title, subtitle) {
@@ -229,16 +279,27 @@ class RobloxUI {
         // Stage progress check for banner trigger
         if (this.lastRecordedStage !== this.player.currentStage) {
             this.lastRecordedStage = this.player.currentStage;
-            const stageNames = [
-                "Spawn Island",
-                "Rainbow Steps",
-                "Neon Lava Leap",
-                "Spinning Sweepers",
-                "Hologram Platforms",
-                "Speed & Launch Trampoline",
-                "Winner's Peak & Trophy!"
-            ];
-            const name = stageNames[this.player.currentStage - 1] || `Stage ${this.player.currentStage}`;
+            const stageNames = {
+                0: "Spawn Island",
+                1: "Rainbow Steps",
+                2: "Neon Lava Leap",
+                3: "Laser Grid",
+                4: "Spinning Beams",
+                5: "Vanishing Tiles",
+                6: "Winner's Peak & Trophy!",
+                7: "Cyber Nebula Apex",
+                8: "Inferno Volcanic Core",
+                9: "Summit of the Titans",
+                10: "The Void Dimension",
+                11: "Celestial Aurora Highway",
+                12: "Dragon Fire Spire",
+                13: "Quantum Cyber Matrix",
+                14: "Chrono Clockwork Towers",
+                15: "Hyperborean Crystal Glaciers",
+                16: "Obsidian Shadow Labyrinth",
+                17: "Astral Zenith Citadel"
+            };
+            const name = stageNames[this.player.currentStage] || `Stage ${this.player.currentStage}`;
             this.showBanner(`★ STAGE ${this.player.currentStage} REACHED! ★`, name);
             this.addChatMessage('System', `Checkpoint saved at Stage ${this.player.currentStage}: ${name}!`, '#00FF88');
         }
