@@ -498,6 +498,7 @@ class RobloxWorld {
         this.createQuantumMatrixStage();
         this.createClockworkTowersStage();
         this.createCrystalGlaciersStage();
+        this.createShadowLabyrinthStage();
     }
 
     createZeroGravityZone() {
@@ -1339,6 +1340,73 @@ class RobloxWorld {
         this.glacialCore = core;
     }
 
+    createShadowLabyrinthStage() {
+        // ==========================================
+        // STAGE 16: OBSIDIAN SHADOW LABYRINTH
+        // ==========================================
+        // Bridge from Stage 15 Glacier Apex (z: 1426 to 1440)
+        this.addBlock(0, 200, 1433, 6, 1.5, 14, this.mats.darkStone);
+
+        // Checkpoint 16
+        this.addCheckpoint(16, 0, 201.2, 1445, 6);
+
+        const obsidianMat = new THREE.MeshStandardMaterial({
+            color: 0x161224,
+            roughness: 0.35,
+            metalness: 0.6
+        });
+        const shadowRuneMat = new THREE.MeshStandardMaterial({
+            color: 0x2B0B3F,
+            emissive: 0xCC00FF,
+            emissiveIntensity: 0.55,
+            roughness: 0.25
+        });
+
+        // Alternating Maze Stepping Stones & Moving Shadow Bridges
+        this.addBlock(-6, 203, 1458, 6, 2, 6, obsidianMat);
+        this.addCoin(-6, 205.5, 1458);
+        this.addBlock(6, 205, 1468, 6, 2, 6, shadowRuneMat);
+        this.addCoin(6, 207.5, 1468);
+
+        // Moving labyrinth sweeper platforms
+        this.addMovingPlatform(0, 208, 1480, 6, 1.5, 6, 7, 0, 0, 1.8);
+        this.addSpinningHazard(0, 210.5, 1480, 13, 2.4, 'y');
+
+        this.addBlock(-5, 211, 1492, 5.5, 2, 5.5, shadowRuneMat);
+        this.addCoin(-5, 213.5, 1492);
+        this.addMovingPlatform(0, 214, 1504, 5.5, 1.5, 5.5, 6, 1.5, 0, 2.0);
+        this.addCoin(0, 217, 1504);
+
+        // Shadow Labyrinth Apex Sanctuary Platform
+        this.addBlock(0, 219, 1524, 22, 2.5, 22, obsidianMat);
+
+        // 4 Glowing Rune Pylons
+        const pylonGeo = new THREE.BoxGeometry(1.8, 11, 1.8);
+        [
+            [-8, 225, 1515],
+            [8, 225, 1515],
+            [-8, 225, 1533],
+            [8, 225, 1533]
+        ].forEach(([px, py, pz]) => {
+            const pylon = new THREE.Mesh(pylonGeo, shadowRuneMat);
+            pylon.position.set(px, py, pz);
+            this.scene.add(pylon);
+        });
+
+        // Floating Shadow Core Crystal
+        const shadowCoreGeo = new THREE.OctahedronGeometry(2.8, 0);
+        const shadowCoreMat = new THREE.MeshStandardMaterial({
+            color: 0xE040FB,
+            emissive: 0xAA00FF,
+            emissiveIntensity: 0.95,
+            roughness: 0.15
+        });
+        const shadowCore = new THREE.Mesh(shadowCoreGeo, shadowCoreMat);
+        shadowCore.position.set(0, 226, 1524);
+        this.scene.add(shadowCore);
+        this.shadowCore = shadowCore;
+    }
+
     createSkySlide() {
         // Spiral downward slide blocks curving from (0, 32, 345) down to (0, 0, 0)
         const segments = 40;
@@ -1684,6 +1752,13 @@ class RobloxWorld {
             this.glacialCore.rotation.y += dt * 2.2;
             this.glacialCore.rotation.z += dt * 1.1;
             this.glacialCore.position.y = 206 + Math.sin(Date.now() * 0.005) * 0.6;
+        }
+
+        // Obsidian Shadow Labyrinth animations in Stage 16
+        if (this.shadowCore) {
+            this.shadowCore.rotation.y -= dt * 2.0;
+            this.shadowCore.rotation.x += dt * 1.0;
+            this.shadowCore.position.y = 226 + Math.sin(Date.now() * 0.0045) * 0.55;
         }
 
         // Checkpoint proximity checks
