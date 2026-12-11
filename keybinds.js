@@ -7,7 +7,7 @@ class RobloxKeybindManager {
         this.game = game;
         this.defaults = {
             jump: { label: "Jump", code: "Space", display: "Space" },
-            sprint: { label: "Sprint", code: "ShiftLeft", display: "Shift" },
+            sprint: { label: "Tactical Sprint", code: "ControlLeft", display: "Ctrl" },
             grapple: { label: "Grapple Hook", code: "KeyH", display: "H" },
             emotes: { label: "Emote Wheel", code: "KeyJ", display: "J" },
             weather: { label: "Cycle Weather", code: "KeyK", display: "K" },
@@ -15,6 +15,8 @@ class RobloxKeybindManager {
             minimap: { label: "Toggle Radar", code: "KeyM", display: "M" },
             hats: { label: "Cycle 3D Hats", code: "KeyN", display: "N" },
             drone: { label: "Companion Drone", code: "KeyO", display: "O" },
+            potions: { label: "Potion Shop", code: "KeyY", display: "Y" },
+            photoMode: { label: "Photo Mode", code: "KeyP", display: "P" },
             ghost: { label: "Speedrun Ghost", code: "KeyX", display: "X" },
             aura: { label: "Cycle Aura", code: "KeyZ", display: "Z" },
             spin: { label: "Lucky Wheel", code: "KeyG", display: "G" },
@@ -91,7 +93,8 @@ class RobloxKeybindManager {
                 <button id="close-keybinds-btn" style="background:#FF3344; border:none; color:#FFF; font-weight:bold; border-radius:8px; padding:6px 14px; cursor:pointer;">✕</button>
             </div>
             
-            <p style="font-size:12px; color:#AAA; margin:0 0 16px 0;">Click on any keybind button below, then press your desired replacement key on your keyboard.</p>
+            <p style="font-size:12px; color:#AAA; margin:0 0 10px 0;">Click on any keybind button below, then press your desired replacement key on your keyboard (Esc cancels).</p>
+            <div id="keybind-conflict-msg" style="display:none; font-size:12px; color:#FFAA00; background:rgba(255,170,0,0.12); border:1px solid rgba(255,170,0,0.4); padding:6px 10px; border-radius:6px; margin-bottom:12px;"></div>
 
             <div id="keybinds-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:18px;">
                 <!-- Generated Rows -->
@@ -149,11 +152,39 @@ class RobloxKeybindManager {
                 e.stopPropagation();
 
                 const code = e.code;
+                if (code === 'Escape') {
+                    this.listeningAction = null;
+                    this.renderList();
+                    return;
+                }
+
+                const conflictAction = this.findConflict(this.listeningAction, code);
+                const conflictEl = document.getElementById('keybind-conflict-msg');
+                if (conflictAction) {
+                    const msg = `⚠️ Key already assigned to "${this.bindings[conflictAction].label}". Choose another key.`;
+                    if (conflictEl) {
+                        conflictEl.textContent = msg;
+                        conflictEl.style.display = 'block';
+                    }
+                    if (this.game && this.game.ui && this.game.ui.showToastBanner) {
+                        this.game.ui.showToastBanner(msg);
+                    }
+                    if (this.game && this.game.sound && this.game.sound.playOof) {
+                        this.game.sound.playOof();
+                    }
+                    this.listeningAction = null;
+                    this.renderList();
+                    return;
+                }
+
+                if (conflictEl) conflictEl.style.display = 'none';
+
                 let display = e.key.toUpperCase();
                 if (code.startsWith('Key')) display = code.replace('Key', '');
                 else if (code.startsWith('Digit')) display = code.replace('Digit', '');
                 else if (code === 'Space') display = 'Space';
                 else if (code === 'ShiftLeft' || code === 'ShiftRight') display = 'Shift';
+                else if (code === 'ControlLeft' || code === 'ControlRight') display = 'Ctrl';
 
                 this.bindings[this.listeningAction].code = code;
                 this.bindings[this.listeningAction].display = display;
@@ -191,6 +222,12 @@ class RobloxKeybindManager {
         if (modal) modal.style.display = 'none';
     }
 
+    findConflict(targetAction, code) {
+        return Object.keys(this.bindings).find(
+            action => action !== targetAction && this.bindings[action].code === code
+        ) || null;
+    }
+
     matches(action, event) {
         if (!this.bindings[action]) return false;
         return event.code === this.bindings[action].code;
@@ -199,4 +236,7 @@ class RobloxKeybindManager {
 
 if (typeof window !== 'undefined') {
     window.RobloxKeybindManager = RobloxKeybindManager;
+}
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = RobloxKeybindManager;
 }
