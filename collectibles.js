@@ -12,6 +12,7 @@ class RobloxCollectibles {
         this.ui = ui;
 
         this.coins = parseInt(localStorage.getItem('roblox_coins') || '100', 10);
+        if (this.player) this.player.coins = this.coins;
         this.coinMeshes = [];
         this.relics = [];
         this.collectedRelics = JSON.parse(localStorage.getItem('roblox_collected_relics') || '[]');
@@ -93,7 +94,17 @@ class RobloxCollectibles {
             { x: 0, y: 93, z: -220 },
             { x: 5, y: 94, z: -215 },
             { x: -5, y: 94, z: -225 },
-            { x: 0, y: 95, z: -210 }
+            { x: 0, y: 95, z: -210 },
+
+            // High-Altitude Stages 14-17 Bonus Studs
+            { x: 0, y: 165, z: 1220 },
+            { x: 0, y: 173, z: 1260 },
+            { x: 0, y: 184, z: 1320 },
+            { x: 4, y: 194, z: 1370 },
+            { x: -6, y: 206, z: 1458 },
+            { x: 0, y: 223, z: 1524 },
+            { x: 0, y: 225, z: 1570 },
+            { x: 0, y: 243, z: 1644 }
         ];
 
         locations.forEach((loc, idx) => {
@@ -121,7 +132,11 @@ class RobloxCollectibles {
             { id: 'relic_starlight', name: '⭐ Relic of Starlight', x: 0, y: 44, z: 368, color: 0xFFD700 },
             { id: 'relic_void', name: '🌋 Relic of the Caldera', x: -15, y: 64, z: 574, color: 0xFF4500 },
             { id: 'relic_titans', name: '👑 Relic of the Titans', x: 0, y: 92, z: 686, color: 0x9933FF },
-            { id: 'relic_antimatter', name: '🌌 Relic of Anti-Matter', x: 8, y: 112, z: 804, color: 0x00FFCC }
+            { id: 'relic_antimatter', name: '🌌 Relic of Anti-Matter', x: 8, y: 112, z: 804, color: 0x00FFCC },
+            { id: 'relic_clockwork', name: '⏳ Relic of Time', x: 0, y: 184, z: 1290, color: 0xFFB300 },
+            { id: 'relic_glacier', name: '❄️ Relic of Eternal Frost', x: 0, y: 204, z: 1414, color: 0x00FFFF },
+            { id: 'relic_shadow', name: '🔮 Relic of Shadows', x: 0, y: 224, z: 1524, color: 0xE040FB },
+            { id: 'relic_astral', name: '🌟 Relic of the Zenith Crown', x: 0, y: 245, z: 1644, color: 0xFFD700 }
         ];
 
         const relicGeo = new THREE.OctahedronGeometry(0.85, 0);
@@ -150,6 +165,7 @@ class RobloxCollectibles {
 
     addCoins(amount) {
         this.coins = Math.max(0, this.coins + amount);
+        if (this.player) this.player.coins = this.coins;
         localStorage.setItem('roblox_coins', this.coins.toString());
         this.updateUi();
 
@@ -247,6 +263,9 @@ class RobloxCollectibles {
                 }
                 if (typeof window !== 'undefined' && window.game && window.game.levelSystem) {
                     window.game.levelSystem.addXP(100, 'Relic Discovered');
+                }
+                if (typeof window !== 'undefined' && window.game && window.game.achievements) {
+                    window.game.achievements.unlock('relic_collector');
                 }
             }
         }
