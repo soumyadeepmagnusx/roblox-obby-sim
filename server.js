@@ -57,6 +57,41 @@ const server = http.createServer((req, res) => {
         }
     }
 
+    if (reqPath === '/health' || reqPath === '/healthz') {
+        res.writeHead(200, {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
+            'Cache-Control': 'no-cache'
+        });
+        res.end(JSON.stringify({
+            status: 'ok',
+            uptimeSeconds: Number(process.uptime().toFixed(2)),
+            activeClients: clients.size,
+            timestamp: new Date().toISOString()
+        }));
+        return;
+    }
+
+    if (reqPath === '/api/stats') {
+        const rooms = {};
+        clients.forEach(c => {
+            rooms[c.room] = (rooms[c.room] || 0) + 1;
+        });
+        res.writeHead(200, {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
+            'Cache-Control': 'no-cache'
+        });
+        res.end(JSON.stringify({
+            totalClients: clients.size,
+            rooms,
+            uptimeSeconds: Number(process.uptime().toFixed(2)),
+            memoryMB: Number((process.memoryUsage().rss / (1024 * 1024)).toFixed(2)),
+            stagesSupported: 17
+        }));
+        return;
+    }
+
     fs.readFile(filePath, (err, content) => {
         if (err) {
             if (err.code === 'ENOENT') {
@@ -349,10 +384,14 @@ function parseWsFrame(buffer) {
     }
 }
 
-server.listen(PORT, () => {
-    console.log(`======================================================`);
-    console.log(`🎮 ROBLOX OBBY SIMULATOR PRO MULTIPLAYER SERVER`);
-    console.log(`📡 Local Port: ${PORT}`);
-    console.log(`🌐 Rooms, PvP Combat, WebRTC Signaling & Building Active!`);
-    console.log(`======================================================`);
-});
+if (require.main === module) {
+    server.listen(PORT, () => {
+        console.log(`======================================================`);
+        console.log(`🎮 ROBLOX OBBY SIMULATOR PRO MULTIPLAYER SERVER`);
+        console.log(`📡 Local Port: ${PORT}`);
+        console.log(`🌐 Rooms, PvP Combat, WebRTC Signaling & Building Active!`);
+        console.log(`======================================================`);
+    });
+}
+
+module.exports = { server, clients, parseWsFrame, sendWsMessage };
