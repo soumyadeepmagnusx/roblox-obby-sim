@@ -131,8 +131,10 @@ class RobloxCombatSystem {
         // 1. Check AI Bots
         if (bots && bots.bots) {
             bots.bots.forEach(bot => {
-                if (bot.dead) return;
-                const dist = playerPos.distanceTo(bot.pos);
+                if (bot.dead || bot.isRagdoll) return;
+                const botPos = bot.pos || bot.position;
+                if (!botPos) return;
+                const dist = playerPos.distanceTo(botPos);
                 if (dist < attackRange) {
                     const isCrit = Math.random() < 0.25;
                     const dmg = isCrit ? 50 : 25;
@@ -170,16 +172,23 @@ class RobloxCombatSystem {
     }
 
     damageBot(bot, dmg, isCrit, knockbackDir) {
-        bot.hp = (bot.hp || 100) - dmg;
-        this.particleEngine.spawnFloatingText(bot.pos, isCrit ? `CRIT -${dmg}!` : `-${dmg}`, isCrit);
+        const botPos = bot.pos || bot.position;
+        if (!botPos) return;
+        bot.hp = (bot.hp !== undefined ? bot.hp : 100) - dmg;
+        this.particleEngine.spawnFloatingText(botPos, isCrit ? `CRIT -${dmg}!` : `-${dmg}`, isCrit);
 
         // Knockback bot
-        bot.pos.addScaledVector(knockbackDir, 2.5);
+        if (knockbackDir) {
+            botPos.addScaledVector(knockbackDir, 2.5);
+        }
 
         if (bot.hp <= 0) {
             bot.dead = true;
+            bot.isRagdoll = true;
+            bot.deaths = (bot.deaths || 0) + 1;
+            if (bot.rig && bot.rig.group) bot.rig.group.visible = false;
             this.sound.playOof();
-            this.particleEngine.spawnConfetti(bot.pos);
+            this.particleEngine.spawnConfetti(botPos);
             this.ui.addChatMessage('Combat', `⚔️ You eliminated bot [${bot.name}]! (+100 Coins Bounty)`, '#FFD700');
 
             if (window.game && window.game.collectibles) {
@@ -190,7 +199,10 @@ class RobloxCombatSystem {
             setTimeout(() => {
                 bot.hp = 100;
                 bot.dead = false;
-                bot.pos.set(0, 2, 0);
+                bot.isRagdoll = false;
+                bot.currentWpIndex = 0;
+                botPos.set(0, 2, 0);
+                if (bot.rig && bot.rig.group) bot.rig.group.visible = true;
             }, 8000);
         }
     }
@@ -326,6 +338,21 @@ class RobloxCombatSystem {
                     const push = this.player.position.clone().sub(r.mesh.position).normalize();
                     this.player.velocity.addScaledVector(push, 16.0);
                     this.player.velocity.y += 10.0;
+                }
+
+                // AI bots splash damage if near explosion
+                if (typeof window !== 'undefined' && window.game && window.game.bots && window.game.bots.bots) {
+                    window.game.bots.bots.forEach(bot => {
+                        if (bot.dead || bot.isRagdoll) return;
+                        const bPos = bot.pos || bot.position;
+                        if (!bPos) return;
+                        const distToBot = bPos.distanceTo(r.mesh.position);
+                        if (distToBot < 8.5) {
+                            const dmg = Math.max(15, Math.round((1.0 - distToBot / 8.5) * 65));
+                            const knockDir = bPos.clone().sub(r.mesh.position).normalize();
+                            this.damageBot(bot, dmg, dmg >= 50, knockDir);
+                        }
+                    });
                 }
 
                 // Cleanup rocket mesh

@@ -30,7 +30,10 @@ class RobloxBots {
             new THREE.Vector3(0, 14.5, 226),  // Stage 5 Checkpoint
             new THREE.Vector3(0, 15, 240),    // Speed runway
             new THREE.Vector3(0, 33, 288),    // Summit
-            new THREE.Vector3(0, 33, 330)     // Trophy
+            new THREE.Vector3(0, 33, 330),    // Trophy
+            new THREE.Vector3(0, 44, 460),    // Stage 7 Cyber Nebula
+            new THREE.Vector3(0, 50, 506),    // Stage 8 Inferno Core
+            new THREE.Vector3(0, 62, 616)     // Stage 9 Summit of the Titans
         ];
 
         this.chatLines = [
@@ -43,7 +46,9 @@ class RobloxBots {
             "press Shift for shift-lock it makes jumps easier",
             "nice avatar Player1!",
             "oof",
-            "lets goooo stage cleared"
+            "lets goooo stage cleared",
+            "anyone heading up to Stage 14 Clockwork Towers?",
+            "Stage 15 Glacier ice is super slippery!"
         ];
 
         this.initBots();
@@ -160,9 +165,12 @@ class RobloxBots {
                 speed: cfg.speed,
                 currentWpIndex: startWp,
                 position: initialPos,
+                pos: initialPos,
+                hp: 100,
+                dead: false,
                 walkTimer: Math.random() * 10,
                 isRagdoll: false,
-                stage: Math.min(6, Math.floor(startWp / 3) + 1),
+                stage: Math.min(9, Math.floor(startWp / 2) + 1),
                 coins: Math.floor(Math.random() * 8) + 2,
                 deaths: Math.floor(Math.random() * 3)
             });
@@ -184,7 +192,7 @@ class RobloxBots {
 
     update(dt) {
         this.bots.forEach(bot => {
-            if (bot.isRagdoll) return;
+            if (bot.isRagdoll || bot.dead) return;
 
             const targetWp = this.waypoints[bot.currentWpIndex];
             const toTarget = new THREE.Vector3().subVectors(targetWp, bot.position);
@@ -197,7 +205,7 @@ class RobloxBots {
                     bot.currentWpIndex = 0; // loop back to spawn
                     bot.position.copy(this.waypoints[0]);
                 }
-                bot.stage = Math.min(6, Math.floor(bot.currentWpIndex / 3) + 1);
+                bot.stage = Math.min(9, Math.floor(bot.currentWpIndex / 2) + 1);
             } else {
                 // Move towards waypoint
                 toTarget.normalize();
