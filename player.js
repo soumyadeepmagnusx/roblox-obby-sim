@@ -21,12 +21,16 @@ class RobloxPlayer {
         this.maxStamina = 100;
         this.facingAngle = 0;
 
-        // Active checkpoint spawn point
+        // Active checkpoint spawn point (checkpointPos aliases spawnPoint for navigator/speedrun resets)
         this.spawnPoint = new THREE.Vector3(0, 4, 0);
+        this.checkpointPos = this.spawnPoint;
+        this.onIce = false;
+        this.infiniteStamina = false;
+        this.jumpMultiplier = 1.0;
 
         // Stats
         this.currentStage = 1;
-        this.maxStage = 6;
+        this.maxStage = 17;
         this.coins = 0;
         this.deaths = 0;
         this.hasWon = false;
@@ -499,9 +503,11 @@ class RobloxPlayer {
         const isMoving = (moveX !== 0 || moveZ !== 0);
 
         // Tactical Sprint with Stamina Management
-        if (inputState.sprint && isMoving && this.stamina > 5) {
+        if (inputState.sprint && isMoving && (this.stamina > 5 || this.infiniteStamina)) {
             currentSpeed *= 1.5;
-            this.stamina = Math.max(0, this.stamina - dt * 22);
+            if (!this.infiniteStamina) {
+                this.stamina = Math.max(0, this.stamina - dt * 22);
+            }
         } else {
             this.stamina = Math.min(this.maxStamina, this.stamina + dt * 25);
         }
@@ -519,8 +525,17 @@ class RobloxPlayer {
             const rotatedX = moveVec.x * Math.cos(cameraYaw) - moveVec.y * Math.sin(cameraYaw);
             const rotatedZ = moveVec.x * Math.sin(cameraYaw) + moveVec.y * Math.cos(cameraYaw);
 
-            this.velocity.x = rotatedX * currentSpeed;
-            this.velocity.z = rotatedZ * currentSpeed;
+            const targetVx = rotatedX * currentSpeed;
+            const targetVz = rotatedZ * currentSpeed;
+            if (this.onIce && this.isGrounded) {
+                // Low-friction glacial ice momentum blend
+                const iceControl = Math.min(1, dt * 3.8);
+                this.velocity.x += (targetVx - this.velocity.x) * iceControl;
+                this.velocity.z += (targetVz - this.velocity.z) * iceControl;
+            } else {
+                this.velocity.x = targetVx;
+                this.velocity.z = targetVz;
+            }
 
             // Target facing angle
             const targetAngle = Math.atan2(rotatedX, rotatedZ);
@@ -542,6 +557,8 @@ class RobloxPlayer {
                 else if (this.currentStage === 5) surface = 'glass';
                 else if (this.currentStage === 6 || this.currentStage === 7) surface = 'gold';
                 else if (this.currentStage === 8) surface = 'lava';
+                else if (this.currentStage === 14) surface = 'metal';
+                else if (this.currentStage === 15 || this.onIce) surface = 'ice';
                 else if (this.currentStage >= 9) surface = 'crystal';
 
                 this.sound.playStep(surface);
@@ -556,17 +573,19 @@ class RobloxPlayer {
                 this.footstepTimer = 0;
             }
         } else {
-            // Decelerate smoothly
-            this.velocity.x *= 0.65;
-            this.velocity.z *= 0.65;
+            // Decelerate smoothly (low friction slide on ice surfaces)
+            const drag = (this.onIce && this.isGrounded) ? 0.94 : 0.65;
+            this.velocity.x *= drag;
+            this.velocity.z *= drag;
             if (Math.abs(this.velocity.x) < 0.05) this.velocity.x = 0;
             if (Math.abs(this.velocity.z) < 0.05) this.velocity.z = 0;
         }
 
         // Jump & Mid-Air Double Jump
+        const effectiveJumpForce = this.jumpForce * (this.jumpMultiplier || 1.0);
         if (inputState.jump && !this.jumpKeyPressed) {
             if (this.isGrounded) {
-                this.velocity.y = this.jumpForce;
+                this.velocity.y = effectiveJumpForce;
                 this.isGrounded = false;
                 this.canDoubleJump = true;
                 this.sound.playJump();
@@ -577,7 +596,7 @@ class RobloxPlayer {
                     window.game.jumpCombos.onJump();
                 }
             } else if (this.canDoubleJump) {
-                this.velocity.y = this.jumpForce * 0.94;
+                this.velocity.y = effectiveJumpForce * 0.94;
                 this.canDoubleJump = false;
                 if (this.sound && this.sound.playDoubleJump) {
                     this.sound.playDoubleJump();
@@ -621,6 +640,7 @@ class RobloxPlayer {
 
         this.position.copy(collisionResult.newPosition);
         this.isGrounded = collisionResult.grounded;
+        this.onIce = Boolean(collisionResult.touchedIce);
         if (this.isGrounded) {
             this.canDoubleJump = true;
         }
