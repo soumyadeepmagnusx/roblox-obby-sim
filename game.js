@@ -283,6 +283,10 @@ class RobloxGame {
                 if (this.achievements) {
                     if (this.player.currentStage >= 1) this.achievements.unlock('first_steps');
                     if (this.player.currentStage >= 3) this.achievements.unlock('checkpoint_chaser');
+                    if (this.player.currentStage >= 14) this.achievements.unlock('clockwork_breaker');
+                    if (this.player.currentStage >= 15) this.achievements.unlock('frost_conqueror');
+                    if (this.player.currentStage >= 16) this.achievements.unlock('shadow_walker');
+                    if (this.player.currentStage >= 17) this.achievements.unlock('astral_zenith');
                 }
 
                 if (this.teleport) {

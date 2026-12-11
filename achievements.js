@@ -20,7 +20,13 @@ class RobloxAchievements {
             { id: 'stargazer', name: 'Night Owl', desc: 'Switch atmosphere to Night or Synthwave.', icon: '🌌', reward: 35 },
             { id: 'hover_rider', name: 'Cyber Surfer', desc: 'Mount and ride the Cyber Hoverboard (H).', icon: '🛹', reward: 30 },
             { id: 'jetpack_aviator', name: 'Rocket Aviator', desc: 'Blast off with the Jetpack (J).', icon: '🚀', reward: 40 },
-            { id: 'sword_master', name: 'Gladiator Duelist', desc: 'Engage in PvP sword combat.', icon: '⚔️', reward: 50 }
+            { id: 'sword_master', name: 'Gladiator Duelist', desc: 'Engage in PvP sword combat.', icon: '⚔️', reward: 50 },
+            { id: 'clockwork_breaker', name: 'Clockwork Breaker', desc: 'Reach Stage 14: Chrono Clockwork Towers.', icon: '🕰️', reward: 220 },
+            { id: 'frost_conqueror', name: 'Glacial Survivor', desc: 'Reach Stage 15: Hyperborean Crystal Glaciers.', icon: '❄️', reward: 250 },
+            { id: 'shadow_walker', name: 'Shadow Walker', desc: 'Reach Stage 16: Obsidian Shadow Labyrinth.', icon: '🔮', reward: 300 },
+            { id: 'astral_zenith', name: 'Astral Sovereign', desc: 'Ascend to Stage 17: Astral Zenith Citadel!', icon: '👑', reward: 500 },
+            { id: 'relic_collector', name: 'Relic Hunter', desc: 'Discover an Ancient Relic gem.', icon: '🏺', reward: 100 },
+            { id: 'trade_tycoon', name: 'Deal Maker', desc: 'Complete a player or NPC trade.', icon: '🤝', reward: 75 }
         ];
 
         this.unlockedBadges = this.loadUnlockedBadges();

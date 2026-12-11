@@ -305,6 +305,9 @@ class RobloxTradingSystem {
         if (this.particles && typeof this.particles.confetti === 'function') {
             this.particles.confetti();
         }
+        if (this.game && this.game.achievements) {
+            this.game.achievements.unlock('trade_tycoon');
+        }
 
         alert(`🤝 Trade Complete! You traded with ${this.tradePartnerName} successfully!`);
         this.close();
