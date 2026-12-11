@@ -110,6 +110,7 @@ class RobloxSecurity {
         let touchedLava = false;
         let touchedBouncePad = false;
         let touchedBoostPad = false;
+        let touchedIce = false;
         let platformDelta = null;
 
         for (let s = 0; s < steps; s++) {
@@ -126,6 +127,7 @@ class RobloxSecurity {
             if (result.touchedLava) touchedLava = true;
             if (result.touchedBouncePad) touchedBouncePad = true;
             if (result.touchedBoostPad) touchedBoostPad = true;
+            if (result.touchedIce) touchedIce = true;
             if (result.platformDelta) platformDelta = result.platformDelta;
 
             // Early exit if died on lava
@@ -144,6 +146,7 @@ class RobloxSecurity {
             touchedLava,
             touchedBouncePad,
             touchedBoostPad,
+            touchedIce,
             platformDelta
         };
     }

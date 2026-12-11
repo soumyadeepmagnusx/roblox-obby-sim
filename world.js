@@ -112,7 +112,7 @@ class RobloxWorld {
             tag
         };
 
-        if (tag === 'solid') {
+        if (tag === 'solid' || tag === 'ice') {
             this.colliders.push(collider);
         } else if (tag === 'lava') {
             this.hazardBlocks.push(collider);
@@ -1709,6 +1709,7 @@ class RobloxWorld {
         let touchedLava = false;
         let touchedBouncePad = false;
         let touchedBoostPad = false;
+        let touchedIce = false;
         let platformDelta = null;
 
         // Player AABB half-extents
@@ -1739,6 +1740,10 @@ class RobloxWorld {
                     // Trigger boost pad
                     if (c.tag === 'boost') {
                         touchedBoostPad = true;
+                    }
+                    // Track ice surface physics tag
+                    if (c.tag === 'ice') {
+                        touchedIce = true;
                     }
 
                     // Check if standing on disappearing block
@@ -1801,6 +1806,7 @@ class RobloxWorld {
             touchedLava,
             touchedBouncePad,
             touchedBoostPad,
+            touchedIce,
             platformDelta
         };
     }
