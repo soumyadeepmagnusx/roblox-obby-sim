@@ -19,7 +19,9 @@ class RobloxTrails {
             { id: 'fire', name: 'Blaze Inferno', desc: 'Fiery flames and embers bursting from feet.', color: '#FF5500', icon: '🔥', price: 80 },
             { id: 'electric', name: 'Neon Cyber', desc: 'High-voltage electric cyan lightning sparks.', color: '#00FFFF', icon: '⚡', price: 100 },
             { id: 'stardust', name: 'Cosmic Stardust', desc: 'Shimmering celestial purple starlight.', color: '#9B59B6', icon: '✨', price: 120 },
-            { id: 'gold', name: 'Midas Gold', desc: 'Golden coin shimmer and royal aura.', color: '#FFD700', icon: '👑', price: 150 }
+            { id: 'gold', name: 'Midas Gold', desc: 'Golden coin shimmer and royal aura.', color: '#FFD700', icon: '👑', price: 150 },
+            { id: 'matrix', name: 'Emerald Matrix', desc: 'Cascading digital emerald quantum stream.', color: '#00FF88', icon: '💚', price: 180 },
+            { id: 'blizzard', name: 'Glacial Blizzard', desc: 'Sub-zero frost mist and ice crystal wakes.', color: '#88EEFF', icon: '❄️', price: 200 }
         ];
 
         this.activeTrailId = localStorage.getItem('roblox_active_trail') || 'none';
@@ -130,6 +132,10 @@ class RobloxTrails {
                 segmentColor = i % 2 === 0 ? 0x9B59B6 : 0xFF00FF;
             } else if (this.activeTrailId === 'gold') {
                 segmentColor = 0xFFD700;
+            } else if (this.activeTrailId === 'matrix') {
+                segmentColor = i % 2 === 0 ? 0x00FF66 : 0x009933;
+            } else if (this.activeTrailId === 'blizzard') {
+                segmentColor = i % 2 === 0 ? 0xE0FFFF : 0x66DDFF;
             }
 
             const geom = new THREE.BufferGeometry();
