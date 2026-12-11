@@ -181,8 +181,18 @@ Synthesized entirely via the Web Audio API—zero external audio file downloads 
 48. 🇧🇩 **Kotobaro Bhebechinu** (Rabindranath Tagore Expressive Masterpiece)
 49. 🕹️ **Pac-Man Arcade Intro Fanfare** (Toshio Kai Namco Retro Legend)
 50. 🇧🇩 **Pagla Hawa Badal Dine** (James / Bengali Monsoon Rock Classic)
+51. 🇧🇩 **Tumi Robe Nirobe** (Rabindranath Tagore Serene Nocturne)
+52. 🎮 **Corridors of Time** (Yasunori Mitsuda Chrono Trigger SNES)
+53. 🇧🇩 **Alo Amar Alo** (Rabindranath Tagore Radiant Anthem)
+54. 🕹️ **Guile's Theme (Street Fighter II)** (Yoko Shimomura Arcade 16-Bit)
+55. 🇧🇩 **Bodhu Kon Alo Laglo Chokhe** (Rabindranath Tagore Dawn Lyric)
+56. 🎮 **Kirby - Green Greens** (Jun Ishikawa Game Boy Chiptune)
+57. 🇧🇩 **Amar Hiyar Majhe** (Rabindranath Tagore Heartfelt Raga)
+58. 🕹️ **Metroid - Brinstar Theme** (Hirokazu Tanaka NES Sci-Fi)
+59. 🇧🇩 **Noyono Tomare Pay Na Dekhite** (Rabindranath Tagore Devotional Classic)
+60. 🎮 **Castlevania II - Bloody Tears** (Kenichi Matsubara 8-Bit Gothic)
 
-*Features 50 synthesized tracks, an interactive **Master Volume Slider**, **Multi-Channel Mixer**, **Shuffle** & **Loop** playback modes, and real-time neon equalizer bars.*
+*Features 60 synthesized tracks, an interactive **Master Volume Slider**, **Multi-Channel Mixer**, **Shuffle** & **Loop** playback modes, and real-time neon equalizer bars.*
 
 ---
 
@@ -325,6 +335,14 @@ Synthesized entirely via the Web Audio API—zero external audio file downloads 
 * **Low-Friction Ice Physics**: Sub-zero slippery translucent ice blocks that cause avatars to glide and slide with realistic momentum drift.
 * **Frost Spikes & Aurora Apex**: Rotating frost hazard beams, hazardous frozen crystal spikes, and a glowing purple aurora diamond crown.
 
+### 🔮 Stage 16: Obsidian Shadow Labyrinth & Rune Core (`world.js`, `checkpoint_fx.js`)
+* **Shifting Shadow Maze Bridges**: Alternating obsidian blocks and moving shadow rune bridges suspended above high-altitude hazards.
+* **Shadow Core Sanctuary**: Luminous violet octahedron crystal core flanked by four ancient rune pylons.
+
+### 👑 Stage 17: Astral Zenith Citadel & Grandmaster Ascension Crown (`world.js`, `checkpoint_fx.js`)
+* **Astral Marble & Celestial Spire**: High-altitude diamond obelisks and golden grandmaster sanctuary platform.
+* **Ascension Crown Rings**: Dual counter-rotating astral torus halo rings surrounding the floating Ascension Diamond Gem.
+
 ### 🤝 Player & Merchant Trading System (`trading.js`)
 * **Interactive Trade Window**: Trade studs, pets (Doge, Kitty, Dragon, Dominus), and potions (Moon Gravity, Speed, Magnet, Shield).
 * **Two-Way Lock & Accept**: Secure lock-in mechanism with instant fair counter-offers from the Obby Merchant NPC.
@@ -374,8 +392,12 @@ Synthesized entirely via the Web Audio API—zero external audio file downloads 
 * **Overhead Nametags & Chat**: Clan badges dynamically render beside player names in multiplayer 3D nametags and global chat.
 
 ### ⏱️ Speedrun Stage Split Breakdown Modal (`game.js`, `ghost.js`)
-* **Full Segment Analysis**: Click on Personal Best (PB) in the HUD to view individual completion times and segment deltas for Stages 1 through 15 with Grandmaster Zenith podium finishes.
+* **Full Segment Analysis**: Click on Personal Best (PB) in the HUD to view individual completion times and segment deltas for Stages 1 through 17 with Grandmaster Zenith podium finishes.
 * **Ghost Export & Import**: Share speedrun PB ghost codes directly to clipboard or import friends' runs to race holographic pacers!
+
+### 🩺 Server Health & Live Telemetry Endpoints (`server.js`, `tests/verify.js`)
+* **HTTP Monitoring**: Dedicated `GET /health` and `GET /api/stats` JSON endpoints reporting server uptime, connected WebSocket clients, room counts, and memory usage.
+* **Automated Verification**: Zero-dependency test suite (`tests/verify.js`) validating HTTP routes, masked RFC 6455 WebSocket frames, audio/keybind APIs, and `index.html` script integrity.
 
 ### ⚡ Avatar Jump Stamina Meter & Fatigue HUD (`player.js`, `index.html`)
 * **Tactical Fatigue System**: Dynamic stamina gauge reflecting jump effort and sprinting fatigue with progressive automatic recovery.
@@ -387,7 +409,7 @@ Synthesized entirely via the Web Audio API—zero external audio file downloads 
 
 ### 🔍 Global Leaderboard Search Filter & Friend Ranking Toggle (`leaderboard.js`)
 * **Instant Username Search**: Real-time keystroke filtering to quickly locate players or rival racers on the lobby leaderboard.
-* **Tab Filtering**: One-click toggle between "All Players" and "Friends / Squad" rankings with Stage 15 progression status.
+* **Tab Filtering**: One-click toggle between "All Players" and "Friends / Squad" rankings with Stage 17 progression status.
 
 ### 🔊 Procedural Footstep Reverberation & Cave Echo Acoustics (`audio.js`)
 * **Environmental Acoustics**: Real-time audio reverberation and stereo feedback delay simulating enclosed caves, high-altitude halls, and metal clockwork towers.
